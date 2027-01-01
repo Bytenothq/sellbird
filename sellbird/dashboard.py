@@ -617,6 +617,13 @@ def _current_provider() -> str:
         return "instantly"
 
 
+def _discovery_env_keys() -> list[str]:
+    """Every key a discovery source needs, from the sources themselves, so a
+    new source's key can be saved here without another list to keep."""
+    from sellbird.collectors.discover import PROVIDERS
+    return sorted({k.upper() for p in PROVIDERS.values() for k in p.env_keys})
+
+
 @app.get("/api/settings")
 async def get_settings():
     """Get current settings — presence flags only for secrets, never raw values."""
@@ -689,7 +696,8 @@ async def save_env_settings(request: Request):
                      "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD",
                      "IMAP_HOST", "IMAP_PORT", "IMAP_USERNAME", "IMAP_PASSWORD",
                      "M365_CLIENT_ID", "M365_TENANT_ID",
-                     "REOON_API_KEY", "ZEROBOUNCE_API_KEY", "HUNTER_API_KEY"]:
+                     "REOON_API_KEY", "ZEROBOUNCE_API_KEY", "HUNTER_API_KEY", "FIRECRAWL_API_KEY",
+                     *_discovery_env_keys()]:
             if key in data and data[key] is not None:
                 value = data[key]
                 if isinstance(value, bool) or not isinstance(value, (str, int, float)):
