@@ -69,6 +69,7 @@ sellbird discover               # go
 | **Serper** | ~$0.30–1.00 / 1,000 | 2,500 free, no card | The easiest paid one to try. |
 | **Scavio Google Maps** | $0.01 / page (up to 20 listings) | 50 credits, no card | Google Maps listings around each city: phone, website, category, rating and reviews, including businesses with no website. |
 | **Scavio Google Search** | ~$0.03 / depth-30 search | same 50 credits | Rank as the signal, on the same key as Scavio Google Maps. |
+| **TheirStack** | up to $0.0127 / job | 350 credits a month, no card | Companies hiring for your roles, from job postings on career sites, hosted boards and job sites. Records the role itself (`HIRING_ROLE`). |
 
 **Selling to startups?** Sellbird has a built-in startup skill, made of three
 parts:
@@ -113,6 +114,17 @@ your industries for companies whose own careers pages list one of your
 are left out of the search, since a board page names a board, not a website
 to profile. Confirm `HIRING_ROLE` and profiling reads the board their site links
 to and records the role; the search hit alone records nothing.
+
+`sellbird discover --provider theirstack --limit 25` asks for the same companies
+by job posting instead of by web search, so it needs no preset. It searches your
+roles in the United States, or in the places you pass with `--city`, for
+postings from the last 30 days; leaves out recruiting agencies; applies
+`icp.company_size`, keeping companies whose size isn't known; and records each
+role with its posting as evidence. A job is one credit, and a job you already
+fetched is free for 90 days. `--limit` is jobs per role, so four roles at 25 use
+up to 100 of the free plan's 350 credits a month. Some companies come without a
+website, because the posting doesn't give one: they're saved with their role, but
+there's nothing to profile until you add it.
 
 Cities geocode themselves (cached forever, one lookup each). Directories, aggregators and institutions are filtered by pattern, not a blocklist — `en.wikipedia.org` and `biz.yelp.com` never make it in.
 

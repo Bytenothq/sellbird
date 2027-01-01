@@ -9,6 +9,14 @@ minor versions can still change behaviour.
 
 ### Added
 
+- **TheirStack finds companies by the jobs they're advertising.** `sellbird
+  discover --provider theirstack` (or *TheirStack* on the Discover tab) looks for
+  your `icp.hiring_signals` roles (else `icp.titles`) in job postings and
+  records each one as `HIRING_ROLE`, with the posting as evidence. Companies
+  whose careers page lists nothing readable are found too. Recruiting agencies
+  are left out and `icp.company_size` is applied. One credit a job, 350 a month
+  free with a `THEIRSTACK_API_KEY`; a company posting one role in many cities
+  doesn't use up the run.
 - **OpenStreetMap finds restaurants and cafes.** The free source had no
   food-and-drink categories, so an ICP of restaurants or cafes stopped with
   "OpenStreetMap has no category". `restaurant`, `cafe` and `coffee` now map

@@ -96,6 +96,7 @@ HUNTER_API_KEY=             # 50 free/mo + pattern lookup
 
 # --- Discovery (optional — the free OpenStreetMap source needs no key) ---
 TINYFISH_API_KEY=                         # free web search (30/min, 500/hr); no rank signals
+THEIRSTACK_API_KEY=                       # companies hiring for your roles (350 jobs/mo free)
 DATAFORSEO_LOGIN=  DATAFORSEO_PASSWORD=   # cheapest local-business + SERP data
 DATAFORSEO_SANDBOX=                       # any value routes to the free sandbox
 

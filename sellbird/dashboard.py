@@ -3734,6 +3734,7 @@ def _discovery_queries(body: dict, config):
         depth=int(body.get("depth") or 30),
         limit=int(body.get("limit") or 100),
         preset=preset,
+        provider_key=str(body.get("provider") or ""),
     )
 
 
