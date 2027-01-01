@@ -17,6 +17,12 @@ minor versions can still change behaviour.
   are left out and `icp.company_size` is applied. One credit a job, 350 a month
   free with a `THEIRSTACK_API_KEY`; a company posting one role in many cities
   doesn't use up the run.
+- **A company's inbox, found elsewhere when its own site prints none.** Many
+  small companies have only a contact form on their site while a directory or
+  a licence register lists their info@. With a `FIRECRAWL_API_KEY` Scout
+  searches the web for it, once per company and up to 50 searches a month
+  (`FIRECRAWL_MONTHLY_SEARCHES`). Only an inbox at the company's own domain
+  counts, never a person's address, and only if it verifies.
 - **OpenStreetMap finds restaurants and cafes.** The free source had no
   food-and-drink categories, so an ICP of restaurants or cafes stopped with
   "OpenStreetMap has no category". `restaurant`, `cafe` and `coffee` now map

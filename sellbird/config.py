@@ -937,6 +937,7 @@ class EnvConfig(BaseModel):
     scavio_api_key: str = ""
     tinyfish_api_key: str = ""
     theirstack_api_key: str = ""
+    firecrawl_api_key: str = ""
     reoon_api_key: str = ""
     zerobounce_api_key: str = ""
     # Native mail providers (channels.email.provider: gmail | smtp)
@@ -1084,6 +1085,7 @@ def load_env() -> EnvConfig:
         scavio_api_key=os.getenv("SCAVIO_API_KEY", "").strip(),
         tinyfish_api_key=os.getenv("TINYFISH_API_KEY", "").strip(),
         theirstack_api_key=os.getenv("THEIRSTACK_API_KEY", "").strip(),
+        firecrawl_api_key=os.getenv("FIRECRAWL_API_KEY", "").strip(),
         reoon_api_key=os.getenv("REOON_API_KEY", "").strip(),
         zerobounce_api_key=os.getenv("ZEROBOUNCE_API_KEY", "").strip(),
         gmail_client_id=os.getenv("GMAIL_CLIENT_ID", "").strip(),

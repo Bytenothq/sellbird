@@ -157,6 +157,8 @@ Owners rank first, and at most two people per company become prospects. Headings
 
 When a company's site names nobody, or names an owner whose address is only a guess, and Sellbird has no contact there yet — common for small trades — it also uses a general address the company prints on its own pages (only general mailboxes such as `owner@`, `office@`, `info@` or `hello@`, never a person's own address). Sellbird reads whole pages for it, including schema.org and addresses hidden from scrapers, and accepts an address on another domain only when that domain leads to the company's own site. It is never guessed, it is verified like any other address, and those emails greet the company's team instead of a first name.
 
+When the company's own pages print none either and `FIRECRAWL_API_KEY` is set, Sellbird searches the web for one of those general addresses at the company's own domain: a directory or licence register often has it when the site has only a contact form. That copy can be old, so it is used only when it comes back `verified`. Each company is searched once, for up to 50 searches a month (`FIRECRAWL_MONTHLY_SEARCHES`), about 10 credits each.
+
 A site behind a bot challenge (SiteGround's "sgcaptcha", Cloudflare's "Just a moment…") is reported as challenged, not unreachable, and isn't retried.
 
 ### 4. VERIFY — can you reach them

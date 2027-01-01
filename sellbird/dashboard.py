@@ -628,7 +628,7 @@ async def get_settings():
         "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD",
         "IMAP_HOST", "IMAP_PORT", "IMAP_USERNAME", "IMAP_PASSWORD",
         "M365_CLIENT_ID", "M365_TENANT_ID",
-        "REOON_API_KEY", "ZEROBOUNCE_API_KEY", "HUNTER_API_KEY",
+        "REOON_API_KEY", "ZEROBOUNCE_API_KEY", "HUNTER_API_KEY", "FIRECRAWL_API_KEY",
     ]
     for key in all_keys:
         if key not in env_vars:
@@ -668,6 +668,7 @@ async def get_settings():
         "reoon_api_key_set": is_set("REOON_API_KEY"),
         "zerobounce_api_key_set": is_set("ZEROBOUNCE_API_KEY"),
         "hunter_api_key_set": is_set("HUNTER_API_KEY"),
+        "firecrawl_api_key_set": is_set("FIRECRAWL_API_KEY"),
     }
 
 
